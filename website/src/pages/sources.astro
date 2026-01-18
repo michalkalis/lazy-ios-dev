@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import sourcesData from '../../content/sources/sources.json';
+import articlesData from '../../content/articles/articles.json';
+
+const { sources } = sourcesData;
+const { articles } = articlesData;
+
+// Group sources by type
+const sourcesByType = sources.reduce((acc, source) => {
+  const type = source.type;
+  if (!acc[type]) {
+    acc[type] = [];
+  }
+  acc[type].push({
+    ...source,
+    articleCount: articles.filter(a => a.source_id === source.id).length
+  });
+  return acc;
+}, {} as Record<string, any[]>);
+
+// Sort sources within each type by quality score
+Object.keys(sourcesByType).forEach(type => {
+  sourcesByType[type].sort((a, b) => b.quality_score - a.quality_score);
+});
+
+const typeLabels: Record<string, string> = {
+  blog: 'Blogs',
+  newsletter: 'Newsletters',
+  youtube: 'YouTube Channels',
+  official: 'Official Apple',
+  resource: 'Resources'
+};
+
+const typeOrder = ['newsletter', 'blog', 'official', 'youtube', 'resource'];
+---
+
+<BaseLayout title="Sources - Lazy iOS Dev">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">Trusted Sources</h1>
+      <p class="text-lg text-gray-600 mb-6">
+        We monitor {sources.length} high-quality iOS sources so you don't have to.
+        Every article is hand-picked based on quality, relevance, and proven experience.
+      </p>
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+        <p class="text-sm text-gray-700">
+          <strong>Quality criteria:</strong> Recognized iOS authorities, production experience,
+          no marketing fluff, technical depth, and proven over time (2+ years).
+        </p>
+      </div>
+    </div>
+
+    <div class="space-y-12">
+      {typeOrder.map(type => {
+        const typeSources = sourcesByType[type];
+        if (!typeSources || typeSources.length === 0) return null;
+
+        return (
+          <section>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">{typeLabels[type]}</h2>
+            <div class="grid gap-4">
+              {typeSources.map(source => (
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                  <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                      <div class="flex items-center mb-2">
+                        <a
+                          href={source.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-xl font-bold text-gray-900 hover:text-blue-600"
+                        >
+                          {source.name}
+                        </a>
+                        <span class="ml-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                          Quality: {source.quality_score}/10
+                        </span>
+                      </div>
+
+                      {source.author && (
+                        <p class="text-sm text-gray-600 mb-2">
+                          By {source.author}
+                          {source.twitter && (
+                            <a
+                              href={`https://twitter.com/${source.twitter.replace('@', '')}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="text-blue-600 hover:text-blue-800 ml-1"
+                            >
+                              {source.twitter}
+                            </a>
+                          )}
+                        </p>
+                      )}
+
+                      <p class="text-gray-700 mb-3">{source.description}</p>
+
+                      <div class="flex flex-wrap gap-2 mb-3">
+                        {source.focus?.map((topic: string) => (
+                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                            {topic}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div class="flex items-center text-sm text-gray-500">
+                        <span class="capitalize">{source.frequency?.replace(/_/g, ' ')}</span>
+                        {source.articleCount > 0 && (
+                          <>
+                            <span class="mx-2">•</span>
+                            <span>{source.articleCount} curated {source.articleCount === 1 ? 'article' : 'articles'}</span>
+                          </>
+                        )}
+                      </div>
+                    </div>
+
+                    <div class="ml-4 flex flex-col gap-2">
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center px-3 py-1.5 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+                      >
+                        Visit →
+                      </a>
+                      {source.rss_feed && (
+                        <a
+                          href={source.rss_feed}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center px-3 py-1.5 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+                          title="RSS Feed"
+                        >
+                          RSS
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+
+// Import data
+import categoriesData from '../../content/categories/categories.json';
+import articlesData from '../../content/articles/articles.json';
+import sourcesData from '../../content/sources/sources.json';
+
+const { categories } = categoriesData;
+const { articles } = articlesData;
+const { sources } = sourcesData;
+
+// Sort categories by priority
+const sortedCategories = [...categories].sort((a, b) => a.priority - b.priority);
+
+// Group articles by category
+const articlesByCategory = sortedCategories.map(category => {
+  const categoryArticles = articles.filter(article =>
+    article.categories.includes(category.id)
+  ).sort((a, b) => {
+    // Featured articles first, then by date
+    if (a.is_featured && !b.is_featured) return -1;
+    if (!a.is_featured && b.is_featured) return 1;
+    return new Date(b.published_date).getTime() - new Date(a.published_date).getTime();
+  });
+
+  return {
+    category,
+    articles: categoryArticles
+  };
+}).filter(group => group.articles.length > 0);
+
+// Get source details for articles
+function getSourceName(sourceId: string) {
+  const source = sources.find(s => s.id === sourceId);
+  return source?.name || sourceId;
+}
+
+// Featured articles (across all categories)
+const featuredArticles = articles
+  .filter(a => a.is_featured)
+  .sort((a, b) => new Date(b.published_date).getTime() - new Date(a.published_date).getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout title="Lazy iOS Dev - Curated iOS Content for Senior Developers">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Hero Section -->
+    <div class="text-center mb-16">
+      <h2 class="text-4xl font-bold text-gray-900 mb-4">
+        Stop Searching. Start Building.
+      </h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-6">
+        Curated iOS articles for senior developers who don't have time to research.
+        No hype. No fluff. Just high-signal content from trusted sources.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 text-sm text-gray-600">
+        <span class="flex items-center">
+          <span class="mr-2">✓</span>
+          Proven in production
+        </span>
+        <span class="flex items-center">
+          <span class="mr-2">✓</span>
+          Senior developer focus
+        </span>
+        <span class="flex items-center">
+          <span class="mr-2">✓</span>
+          Filtered from 50+ sources
+        </span>
+      </div>
+    </div>
+
+    <!-- Featured Articles -->
+    {featuredArticles.length > 0 && (
+      <section class="mb-16">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">Featured This Week</h3>
+        <div class="grid gap-6 md:grid-cols-1 lg:grid-cols-1">
+          {featuredArticles.map(article => (
+            <ArticleCard
+              title={article.title}
+              url={article.url}
+              author={article.author}
+              publishedDate={article.published_date}
+              summary={article.summary}
+              whyMatters={article.why_matters}
+              whatYouLearn={article.what_you_learn}
+              readIf={article.read_if}
+              categories={article.categories}
+              isFeatured={true}
+            />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Articles by Category -->
+    <div class="space-y-16">
+      {articlesByCategory.map(({ category, articles }) => (
+        <section id={category.slug}>
+          <div class="flex items-center mb-6">
+            <span class="text-3xl mr-3">{category.icon}</span>
+            <div>
+              <h3 class="text-2xl font-bold text-gray-900">{category.name}</h3>
+              <p class="text-gray-600 mt-1">{category.description}</p>
+            </div>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-1">
+            {articles.map(article => (
+              <ArticleCard
+                title={article.title}
+                url={article.url}
+                author={article.author}
+                publishedDate={article.published_date}
+                summary={article.summary}
+                whyMatters={article.why_matters}
+                whatYouLearn={article.what_you_learn}
+                readIf={article.read_if}
+                categories={article.categories}
+                isFeatured={article.is_featured}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <!-- Stats/Info Section -->
+    <div class="mt-16 bg-blue-50 rounded-lg p-8">
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div>
+          <div class="text-3xl font-bold text-blue-600 mb-2">{articles.length}</div>
+          <div class="text-gray-700">Curated Articles</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-blue-600 mb-2">{sources.length}</div>
+          <div class="text-gray-700">Trusted Sources</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-blue-600 mb-2">{categories.length}</div>
+          <div class="text-gray-700">Topic Categories</div>
+        </div>
+      </div>
+      <div class="mt-8 text-center">
+        <p class="text-gray-700 mb-4">
+          Save 5-10 hours/week by letting us do the research.
+        </p>
+        <p class="text-sm text-gray-600">
+          Updated weekly with the best iOS content from across the community.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

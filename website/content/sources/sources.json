@@ -1,0 +1,231 @@
+{
+  "sources": [
+    {
+      "id": "swiftlee",
+      "name": "SwiftLee",
+      "type": "blog",
+      "url": "https://www.avanderlee.com",
+      "rss_feed": "https://www.avanderlee.com/feed",
+      "author": "Antoine van der Lee",
+      "twitter": "@twannl",
+      "frequency": "weekly",
+      "quality_score": 9,
+      "focus": ["swift", "swiftui", "xcode", "workflow", "ai-coding"],
+      "description": "Practical Swift tutorials read by 140K+ developers monthly"
+    },
+    {
+      "id": "ios-dev-weekly",
+      "name": "iOS Dev Weekly",
+      "type": "newsletter",
+      "url": "https://iosdevweekly.com",
+      "rss_feed": "https://iosdevweekly.com/issues.rss",
+      "author": "Dave Verwer",
+      "twitter": "@daveverwer",
+      "frequency": "weekly",
+      "quality_score": 10,
+      "focus": ["news", "articles", "tools", "business"],
+      "description": "46K+ subscribers, published every Friday since 2011"
+    },
+    {
+      "id": "hacking-with-swift",
+      "name": "Hacking with Swift",
+      "type": "blog",
+      "url": "https://www.hackingwithswift.com",
+      "author": "Paul Hudson",
+      "twitter": "@twostraws",
+      "frequency": "multiple_weekly",
+      "quality_score": 9,
+      "focus": ["tutorials", "swift", "swiftui", "uikit"],
+      "description": "Free Swift tutorials, 100 Days of Swift/SwiftUI"
+    },
+    {
+      "id": "nshipster",
+      "name": "NSHipster",
+      "type": "blog",
+      "url": "https://nshipster.com",
+      "rss_feed": "https://nshipster.com/feed.xml",
+      "author": "Mattt",
+      "frequency": "weekly",
+      "quality_score": 10,
+      "focus": ["swift", "objective-c", "cocoa", "fundamentals"],
+      "description": "Journal of the overlooked bits in Swift, Objective-C and Cocoa"
+    },
+    {
+      "id": "swift-by-sundell",
+      "name": "Swift by Sundell",
+      "type": "blog",
+      "url": "https://www.swiftbysundell.com",
+      "author": "John Sundell",
+      "twitter": "@johnsundell",
+      "frequency": "irregular",
+      "quality_score": 9,
+      "focus": ["swift", "architecture", "best-practices"],
+      "description": "Clean code, architectural focus, podcasts"
+    },
+    {
+      "id": "ole-begemann",
+      "name": "Ole Begemann",
+      "type": "blog",
+      "url": "https://oleb.net",
+      "rss_feed": "https://oleb.net/blog/atom.xml",
+      "author": "Ole Begemann",
+      "frequency": "irregular",
+      "quality_score": 10,
+      "focus": ["swift", "deep-dive", "compiler", "tools"],
+      "description": "Co-author of Advanced Swift, few but exceptional articles"
+    },
+    {
+      "id": "objc-io",
+      "name": "objc.io",
+      "type": "blog",
+      "url": "https://www.objc.io",
+      "author": "objc.io team",
+      "frequency": "weekly",
+      "quality_score": 9,
+      "focus": ["swift", "swiftui", "books", "videos"],
+      "description": "Swift Talk videos, books (Thinking in SwiftUI, Advanced Swift)"
+    },
+    {
+      "id": "sarunw",
+      "name": "Sarunw",
+      "type": "blog",
+      "url": "https://sarunw.com",
+      "rss_feed": "https://sarunw.com/feed.xml",
+      "author": "Sarun Wongpatcharapakorn",
+      "twitter": "@sarunw",
+      "frequency": "weekly",
+      "quality_score": 8,
+      "focus": ["swift", "swiftui", "tips", "workflow"],
+      "description": "Weekly tips, tricks, and solutions from real iOS development"
+    },
+    {
+      "id": "fatbobman",
+      "name": "Fatbobman's Swift Weekly",
+      "type": "newsletter",
+      "url": "https://fatbobman.com/en/weekly",
+      "author": "Fatbobman",
+      "frequency": "weekly",
+      "quality_score": 8,
+      "focus": ["swift", "swiftui", "core-data", "swiftdata"],
+      "description": "Technical depth, covers VisionOS and new Apple platforms"
+    },
+    {
+      "id": "ios-goodies",
+      "name": "iOS Goodies",
+      "type": "newsletter",
+      "url": "https://ios-goodies.com",
+      "github": "https://github.com/iOS-Goodies/iOS-Goodies",
+      "frequency": "weekly",
+      "quality_score": 8,
+      "focus": ["news", "articles", "tools", "design"],
+      "description": "Published Thursdays since 2013, community-driven"
+    },
+    {
+      "id": "point-free",
+      "name": "Point-Free",
+      "type": "blog",
+      "url": "https://www.pointfree.co",
+      "author": "Brandon Williams & Stephen Celis",
+      "frequency": "weekly",
+      "quality_score": 9,
+      "focus": ["functional-programming", "tca", "swift", "architecture"],
+      "description": "Composable Architecture, functional programming deep dives"
+    },
+    {
+      "id": "indie-ios-focus",
+      "name": "Indie iOS Focus Weekly",
+      "type": "newsletter",
+      "url": "https://indieiosfocus.com",
+      "author": "Chris Beshore",
+      "frequency": "weekly",
+      "quality_score": 7,
+      "focus": ["indie", "business", "marketing", "tools"],
+      "description": "Targets indie developers, includes marketing and success stories"
+    },
+    {
+      "id": "apple-developer",
+      "name": "Apple Developer",
+      "type": "official",
+      "url": "https://developer.apple.com",
+      "frequency": "irregular",
+      "quality_score": 10,
+      "focus": ["wwdc", "documentation", "official"],
+      "description": "Official Apple documentation, WWDC sessions, announcements"
+    },
+    {
+      "id": "swift-org",
+      "name": "Swift.org Blog",
+      "type": "official",
+      "url": "https://www.swift.org/blog",
+      "rss_feed": "https://www.swift.org/blog/feed.xml",
+      "frequency": "monthly",
+      "quality_score": 10,
+      "focus": ["swift", "language", "evolution"],
+      "description": "Official Swift language updates and evolution proposals"
+    },
+    {
+      "id": "avanderlee-ai",
+      "name": "SwiftLee AI Development",
+      "type": "blog",
+      "url": "https://www.avanderlee.com/category/ai-development",
+      "author": "Antoine van der Lee",
+      "frequency": "irregular",
+      "quality_score": 9,
+      "focus": ["ai-coding", "claude", "workflow", "automation"],
+      "description": "AI coding tools, Agent Skills, Claude Code integration"
+    },
+    {
+      "id": "sean-allen",
+      "name": "Sean Allen",
+      "type": "youtube",
+      "url": "https://www.youtube.com/@seanallen",
+      "frequency": "3x_weekly",
+      "quality_score": 8,
+      "focus": ["tutorials", "swift", "swiftui", "career"],
+      "description": "169K subscribers, intermediate-advanced iOS tutorials"
+    },
+    {
+      "id": "stewart-lynch",
+      "name": "Stewart Lynch",
+      "type": "youtube",
+      "url": "https://www.youtube.com/@StewartLynch",
+      "frequency": "weekly",
+      "quality_score": 8,
+      "focus": ["swiftui", "xcode", "tutorials"],
+      "description": "23K subscribers, Foundation Models, attributed strings"
+    },
+    {
+      "id": "vadim-bulavin",
+      "name": "Vadim Bulavin",
+      "type": "blog",
+      "url": "https://www.vadimbulavin.com",
+      "author": "Vadim Bulavin",
+      "frequency": "irregular",
+      "quality_score": 9,
+      "focus": ["testing", "architecture", "best-practices"],
+      "description": "Unit testing best practices, clean architecture"
+    },
+    {
+      "id": "michael-tsai",
+      "name": "Michael Tsai Blog",
+      "type": "blog",
+      "url": "https://mjtsai.com/blog",
+      "rss_feed": "https://mjtsai.com/blog/feed",
+      "author": "Michael Tsai",
+      "frequency": "daily",
+      "quality_score": 8,
+      "focus": ["apple", "commentary", "analysis"],
+      "description": "Apple ecosystem commentary, aggregates community discussions"
+    },
+    {
+      "id": "wwdc-notes",
+      "name": "WWDC Notes",
+      "type": "resource",
+      "url": "https://wwdcnotes.com",
+      "frequency": "annual",
+      "quality_score": 9,
+      "focus": ["wwdc", "documentation", "summaries"],
+      "description": "Community-maintained WWDC session notes and summaries"
+    }
+  ]
+}

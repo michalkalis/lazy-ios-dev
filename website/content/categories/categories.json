@@ -1,0 +1,94 @@
+{
+  "categories": [
+    {
+      "id": "ai-coding",
+      "name": "AI-Powered Coding",
+      "slug": "ai-coding",
+      "description": "Claude Code, Cursor, Copilot, and other AI coding tools. Tips, tricks, and workflows that make you feel like you're living in the future.",
+      "icon": "🤖",
+      "priority": 1,
+      "keywords": ["claude code", "cursor", "copilot", "ai coding", "ai assistant", "llm", "vibe coding", "ai workflow"]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Patterns",
+      "slug": "architecture",
+      "description": "Proven iOS architectures: MVVM, Clean Architecture, Coordinators. What survived production, what failed.",
+      "icon": "🏗️",
+      "priority": 2,
+      "keywords": ["mvvm", "clean architecture", "coordinator", "viper", "tca", "redux", "architecture patterns"]
+    },
+    {
+      "id": "swiftui-uikit",
+      "name": "SwiftUI vs UIKit",
+      "slug": "swiftui-uikit",
+      "description": "The 2026 reality of SwiftUI in production. When to use SwiftUI, when UIKit is still better, hybrid approaches.",
+      "icon": "🎨",
+      "priority": 3,
+      "keywords": ["swiftui", "uikit", "declarative ui", "imperative ui", "migration"]
+    },
+    {
+      "id": "concurrency",
+      "name": "Swift Concurrency",
+      "slug": "concurrency",
+      "description": "async/await, actors, structured concurrency. Migration from Combine and completion handlers.",
+      "icon": "⚡",
+      "priority": 4,
+      "keywords": ["async await", "actors", "concurrency", "combine", "async", "structured concurrency"]
+    },
+    {
+      "id": "testing",
+      "name": "Testing",
+      "slug": "testing",
+      "description": "Swift Testing framework, XCTest, migration strategies, test architecture.",
+      "icon": "🧪",
+      "priority": 5,
+      "keywords": ["swift testing", "xctest", "unit testing", "test", "tdd"]
+    },
+    {
+      "id": "performance",
+      "name": "Performance & Optimization",
+      "slug": "performance",
+      "description": "Instruments, profiling, memory management, optimization techniques for production apps.",
+      "icon": "🚀",
+      "priority": 6,
+      "keywords": ["performance", "optimization", "instruments", "profiling", "memory", "arc"]
+    },
+    {
+      "id": "data-persistence",
+      "name": "Data & Persistence",
+      "slug": "data-persistence",
+      "description": "Core Data, SwiftData, migration strategies, database patterns.",
+      "icon": "💾",
+      "priority": 7,
+      "keywords": ["core data", "swiftdata", "persistence", "database", "storage"]
+    },
+    {
+      "id": "tooling",
+      "name": "Tools & Workflow",
+      "slug": "tooling",
+      "description": "Xcode, SPM, build optimization, CI/CD, development workflow improvements.",
+      "icon": "🛠️",
+      "priority": 8,
+      "keywords": ["xcode", "spm", "swift package manager", "ci cd", "fastlane", "workflow"]
+    },
+    {
+      "id": "wwdc",
+      "name": "WWDC & Conferences",
+      "slug": "wwdc",
+      "description": "WWDC sessions, conference talks, iOS community events worth your time.",
+      "icon": "🎤",
+      "priority": 9,
+      "keywords": ["wwdc", "conference", "try swift", "ios conf", "talks"]
+    },
+    {
+      "id": "evergreen",
+      "name": "Older but Gold",
+      "slug": "evergreen",
+      "description": "Classic techniques and patterns that stood the test of time. 2+ years old, still relevant.",
+      "icon": "🌟",
+      "priority": 10,
+      "keywords": ["evergreen", "classic", "timeless", "fundamentals"]
+    }
+  ]
+}

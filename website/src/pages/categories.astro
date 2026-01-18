@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import categoriesData from '../../content/categories/categories.json';
+import articlesData from '../../content/articles/articles.json';
+
+const { categories } = categoriesData;
+const { articles } = articlesData;
+
+// Sort categories by priority
+const sortedCategories = [...categories].sort((a, b) => a.priority - b.priority);
+
+// Count articles per category
+const categoriesWithCounts = sortedCategories.map(category => ({
+  ...category,
+  articleCount: articles.filter(a => a.categories.includes(category.id)).length
+}));
+---
+
+<BaseLayout title="Categories - Lazy iOS Dev">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">Content Categories</h1>
+      <p class="text-lg text-gray-600">
+        Browse curated iOS content organized by topic. Each category focuses on proven,
+        production-tested techniques for senior developers.
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      {categoriesWithCounts.map(category => (
+        <a
+          href={`/#${category.slug}`}
+          class="block bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md hover:border-blue-300 transition-all"
+        >
+          <div class="flex items-start">
+            <span class="text-4xl mr-4">{category.icon}</span>
+            <div class="flex-1">
+              <h2 class="text-xl font-bold text-gray-900 mb-2">{category.name}</h2>
+              <p class="text-gray-600 mb-3">{category.description}</p>
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-500">
+                  {category.articleCount} {category.articleCount === 1 ? 'article' : 'articles'}
+                </span>
+                <span class="text-sm font-medium text-blue-600">View articles →</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
